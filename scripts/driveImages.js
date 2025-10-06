@@ -4,8 +4,8 @@ const readline = require('readline');
 const { google } = require('googleapis');
 
 const SCOPES = ['https://www.googleapis.com/auth/drive.readonly'];
-const TOKEN_PATH = 'token.json';
-const CREDENTIALS_PATH = 'credentials.json';
+const TOKEN_PATH = JSON.parse(process.env.TOKEN_JSON);
+const CREDENTIALS_PATH = JSON.parse(process.env.CREDENTIALS_JSON);
 const FOLDER_ID = process.env.FOLDER_ID;
 
 let filesCache = [];
