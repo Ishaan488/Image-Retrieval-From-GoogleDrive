@@ -6,7 +6,7 @@ const { google } = require('googleapis');
 const SCOPES = ['https://www.googleapis.com/auth/drive.readonly'];
 const TOKEN_PATH = 'token.json';
 const CREDENTIALS_PATH = 'credentials.json';
-const FOLDER_ID = '1PlZ1Oqz64h4S-qXFy-LFvBDUPce9B6j7';
+const FOLDER_ID = process.env.FOLDER_ID;
 
 let filesCache = [];
 let fileById = new Map();
