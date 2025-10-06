@@ -2,6 +2,8 @@
 const fs = require('fs');
 const readline = require('readline');
 const { google } = require('googleapis');
+const { configDotenv } = require('dotenv');
+require('dotenv').config();
 
 const SCOPES = ['https://www.googleapis.com/auth/drive.readonly'];
 const TOKEN_PATH = JSON.parse(process.env.TOKEN_JSON);
@@ -14,9 +16,10 @@ let cacheReadyPromise = null;
 let driveClient = null;
 
 function readFileAsync(path) {
-  return new Promise((resolve, reject) => {
-    fs.readFile(path, (err, data) => (err ? reject(err) : resolve(data)));
-  });
+  // return new Promise((resolve, reject) => {
+  //   fs.readFile(path, (err, data) => (err ? reject(err) : resolve(data)));
+  // });
+  return Promise.resolve(path);
 }
 
 function writeFileAsync(path, data) {
@@ -41,7 +44,7 @@ function authorize(credentials) {
 
       try {
         const token = await readFileAsync(TOKEN_PATH);
-        oAuth2Client.setCredentials(JSON.parse(token));
+        oAuth2Client.setCredentials(token);
         resolve(oAuth2Client);
       } catch {
         const authUrl = oAuth2Client.generateAuthUrl({
@@ -75,8 +78,7 @@ function authorize(credentials) {
 
 async function fetchImagesOnce() {
   if (!driveClient) {
-    const credsRaw = await readFileAsync(CREDENTIALS_PATH);
-    const auth = await authorize(JSON.parse(credsRaw));
+    const auth = await authorize(CREDENTIALS_PATH);
     driveClient = google.drive({ version: 'v3', auth });
   }
 
